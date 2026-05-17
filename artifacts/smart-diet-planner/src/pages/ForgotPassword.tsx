@@ -3,8 +3,9 @@ import { Link } from "wouter";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import {
-  Leaf, Mail, AlertCircle, CheckCircle2, ArrowLeft, Loader2, KeyRound,
+  Mail, AlertCircle, CheckCircle2, ArrowLeft, Loader2, KeyRound,
 } from "lucide-react";
+import logo from "@/assets/branding/goalbite-logo.png";
 import { motion } from "framer-motion";
 
 type Status = "idle" | "loading" | "sent" | "error";
@@ -64,9 +65,7 @@ export default function ForgotPassword() {
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center justify-center gap-2.5 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-500/20">
-              <Leaf className="w-5 h-5 text-white" />
-            </div>
+            <img src={logo} alt="GoalBite" className="w-10 h-10 rounded-xl object-cover shadow-md" />
             <span className="font-bold text-slate-900 text-2xl tracking-tight">GoalBite</span>
           </Link>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Reset password</h1>
