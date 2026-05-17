@@ -14,18 +14,18 @@ function StatCard({ label, value, unit, icon: Icon, color, sub }: {
   color: string; sub?: string;
 }) {
   return (
-    <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 hover:border-white/20 transition-all duration-300">
+    <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300">
       <div className="flex items-start justify-between mb-4">
-        <p className="text-xs font-medium text-gray-400 uppercase tracking-wider">{label}</p>
-        <div className={`w-8 h-8 rounded-xl bg-${color}-500/15 flex items-center justify-center`}>
-          <Icon className={`w-4 h-4 text-${color}-400`} />
+        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{label}</p>
+        <div className={`w-10 h-10 rounded-xl bg-${color}-50 border border-${color}-100 flex items-center justify-center`}>
+          <Icon className={`w-5 h-5 text-${color}-600`} />
         </div>
       </div>
-      <p className="text-2xl font-bold text-white">
+      <p className="text-3xl font-extrabold text-slate-900 tracking-tight">
         {value}
-        {unit && <span className="text-sm font-normal text-gray-400 ml-1">{unit}</span>}
+        {unit && <span className="text-base font-semibold text-slate-400 ml-1">{unit}</span>}
       </p>
-      {sub && <p className="text-xs text-gray-500 mt-1">{sub}</p>}
+      {sub && <p className="text-sm font-medium text-slate-500 mt-2">{sub}</p>}
     </div>
   );
 }
@@ -34,13 +34,13 @@ function MacroBar({ label, current, target, color }: { label: string; current: n
   const pct = Math.min((current / target) * 100, 100);
   return (
     <div>
-      <div className="flex justify-between text-xs mb-1.5">
-        <span className="text-gray-400">{label}</span>
-        <span className="text-gray-300 font-medium">{current}g / {target}g</span>
+      <div className="flex justify-between text-sm mb-2 font-medium">
+        <span className="text-slate-600">{label}</span>
+        <span className="text-slate-900">{current}g <span className="text-slate-400">/ {target}g</span></span>
       </div>
-      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+      <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/50">
         <div
-          className={`h-full bg-${color}-400 rounded-full transition-all duration-700`}
+          className={`h-full bg-${color}-500 rounded-full transition-all duration-700 ease-out`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -69,17 +69,17 @@ export default function Dashboard() {
   const todayWater = latest?.water || 0;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8 max-w-7xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Hey, {profile?.name?.split(" ")[0] || "there"} 👋
           </h1>
-          <p className="text-gray-400 text-sm mt-0.5">Here's your nutrition overview for today.</p>
+          <p className="text-slate-500 text-base font-medium mt-1">Here's your nutrition overview for today.</p>
         </div>
         <Link
           href="/progress"
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-sm font-medium hover:bg-emerald-500/20 transition"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 rounded-full text-white text-sm font-bold shadow-md shadow-slate-900/10 transition-all hover:-translate-y-0.5"
         >
           <Plus className="w-4 h-4" />
           Log Today
@@ -87,62 +87,62 @@ export default function Dashboard() {
       </div>
 
       {!profile?.stats && (
-        <div className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 rounded-2xl p-6 flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 flex items-center justify-center shrink-0">
-            <Target className="w-6 h-6 text-emerald-400" />
+        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-white border border-emerald-100 shadow-sm flex items-center justify-center shrink-0">
+            <Target className="w-7 h-7 text-emerald-600" />
           </div>
           <div className="flex-1">
-            <h3 className="font-semibold text-white">Complete your profile</h3>
-            <p className="text-gray-400 text-sm mt-0.5">Add your body stats to get personalized calorie and macro targets.</p>
+            <h3 className="font-bold text-slate-900 text-lg">Complete your profile</h3>
+            <p className="text-slate-600 font-medium mt-1">Add your body stats to get personalized calorie and macro targets.</p>
           </div>
           <Link
             href="/profile"
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 rounded-xl text-white text-sm font-medium hover:bg-emerald-400 transition shrink-0"
+            className="flex items-center gap-2 px-6 py-3 bg-emerald-600 rounded-full text-white text-sm font-bold hover:bg-emerald-700 transition shadow-sm shrink-0"
           >
-            Set up <ChevronRight className="w-3.5 h-3.5" />
+            Set up <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
       )}
 
       {stats && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           <StatCard label="Daily Calories" value={stats.calories} unit="kcal" icon={Flame} color="orange" sub={`TDEE: ${stats.tdee} kcal`} />
           <StatCard label="BMI" value={stats.bmi} icon={Scale} color="blue" sub={bmiInfo?.label} />
-          <StatCard label="Protein Target" value={stats.protein} unit="g/day" icon={Beef} color="purple" sub={`${(stats.protein * 4 / stats.calories * 100).toFixed(0)}% of calories`} />
+          <StatCard label="Protein Target" value={stats.protein} unit="g" icon={Beef} color="purple" sub={`${(stats.protein * 4 / stats.calories * 100).toFixed(0)}% of calories`} />
           <StatCard label="Goal" value={getGoalLabel(profile!.stats!.goal)} icon={Target} color="emerald" sub={getActivityLabel(profile!.stats!.activityLevel)} />
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-semibold text-white">Today's Intake</h2>
-            <Link href="/progress" className="text-xs text-emerald-400 hover:text-emerald-300 transition">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-xl font-bold text-slate-900">Today's Intake</h2>
+            <Link href="/progress" className="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition">
               Update →
             </Link>
           </div>
 
           {stats ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between mb-2">
+            <div className="space-y-6">
+              <div className="flex items-center justify-between mb-6 bg-slate-50 p-6 rounded-2xl border border-slate-100">
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-white">{todayCalories}</p>
-                  <p className="text-xs text-gray-500">consumed</p>
+                  <p className="text-3xl font-extrabold text-slate-900">{todayCalories}</p>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mt-1">consumed</p>
                 </div>
-                <div className="flex-1 mx-4">
-                  <div className="h-3 bg-gray-800 rounded-full overflow-hidden">
+                <div className="flex-1 mx-6">
+                  <div className="h-3.5 bg-slate-200/60 rounded-full overflow-hidden border border-slate-200 inset-shadow-sm">
                     <div
-                      className="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-700"
+                      className="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full transition-all duration-700 ease-out"
                       style={{ width: `${Math.min((todayCalories / stats.calories) * 100, 100)}%` }}
                     />
                   </div>
-                  <p className="text-xs text-gray-500 text-center mt-1">
-                    {Math.max(stats.calories - todayCalories, 0)} kcal remaining
+                  <p className="text-sm font-bold text-slate-500 text-center mt-3">
+                    <span className="text-slate-900">{Math.max(stats.calories - todayCalories, 0)}</span> kcal remaining
                   </p>
                 </div>
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-gray-400">{stats.calories}</p>
-                  <p className="text-xs text-gray-500">target</p>
+                  <p className="text-3xl font-extrabold text-slate-400">{stats.calories}</p>
+                  <p className="text-xs font-bold text-slate-400 uppercase tracking-wide mt-1">target</p>
                 </div>
               </div>
               <MacroBar label="Protein" current={latest?.protein || 0} target={stats.protein} color="purple" />
@@ -150,58 +150,59 @@ export default function Dashboard() {
               <MacroBar label="Fats" current={latest?.fats || 0} target={stats.fats} color="orange" />
             </div>
           ) : (
-            <div className="text-center py-8 text-gray-500">
-              <Flame className="w-10 h-10 mx-auto mb-3 opacity-30" />
-              <p className="text-sm">Set up your profile to track macros</p>
+            <div className="text-center py-12 text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+              <Flame className="w-12 h-12 mx-auto mb-4 text-slate-300" />
+              <p className="font-medium text-slate-500">Set up your profile to track macros</p>
             </div>
           )}
         </div>
 
-        <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-semibold text-white">Water Intake</h2>
-            <Link href="/progress" className="text-xs text-emerald-400 hover:text-emerald-300 transition">
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm hover:shadow-md transition-shadow">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-xl font-bold text-slate-900">Water Intake</h2>
+            <Link href="/progress" className="text-sm font-bold text-cyan-600 hover:text-cyan-700 transition">
               Update →
             </Link>
           </div>
-          <div className="flex items-center gap-4 mb-4">
-            <div className="relative w-24 h-24 shrink-0">
+          <div className="flex items-center gap-8 mb-8">
+            <div className="relative w-32 h-32 shrink-0">
               <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                <circle cx="18" cy="18" r="16" fill="none" stroke="#1f2937" strokeWidth="3.5" />
+                <circle cx="18" cy="18" r="16" fill="none" stroke="#f1f5f9" strokeWidth="4" />
                 <circle
                   cx="18" cy="18" r="16" fill="none"
-                  stroke="url(#waterGrad)" strokeWidth="3.5"
+                  stroke="url(#waterGrad)" strokeWidth="4"
                   strokeDasharray={`${Math.min((todayWater / 8) * 100, 100)} 100`}
                   strokeLinecap="round"
+                  className="transition-all duration-1000 ease-out"
                 />
                 <defs>
                   <linearGradient id="waterGrad">
-                    <stop offset="0%" stopColor="#3b82f6" />
+                    <stop offset="0%" stopColor="#38bdf8" />
                     <stop offset="100%" stopColor="#06b6d4" />
                   </linearGradient>
                 </defs>
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <p className="text-lg font-bold text-white">{todayWater}</p>
-                <p className="text-xs text-gray-500">/ 8</p>
+                <p className="text-3xl font-extrabold text-slate-900">{todayWater}</p>
+                <p className="text-sm font-bold text-slate-400">/ 8</p>
               </div>
             </div>
             <div>
-              <p className="text-2xl font-bold text-white">{todayWater} <span className="text-sm font-normal text-gray-400">glasses</span></p>
-              <p className="text-gray-400 text-sm mt-1">Goal: 8 glasses per day</p>
-              <p className="text-xs text-blue-400 mt-1">
-                {todayWater >= 8 ? "Great job! Goal achieved!" : `${8 - todayWater} more to reach goal`}
+              <p className="text-4xl font-extrabold text-slate-900 mb-2">{todayWater} <span className="text-xl font-semibold text-slate-400">glasses</span></p>
+              <p className="text-slate-500 font-medium">Goal: 8 glasses per day</p>
+              <p className="text-sm font-bold text-cyan-600 mt-2 bg-cyan-50 inline-block px-3 py-1 rounded-md">
+                {todayWater >= 8 ? "Goal achieved! 🎉" : `${8 - todayWater} more to reach goal`}
               </p>
             </div>
           </div>
-          <div className="flex gap-2 flex-wrap">
+          <div className="flex gap-3 flex-wrap">
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300
-                  ${i < todayWater ? "bg-blue-500/30 border border-blue-400/40" : "bg-gray-800/60 border border-white/5"}`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300
+                  ${i < todayWater ? "bg-cyan-100 border border-cyan-200 shadow-inner" : "bg-slate-50 border border-slate-200"}`}
               >
-                <Droplets className={`w-4 h-4 ${i < todayWater ? "text-blue-400" : "text-gray-600"}`} />
+                <Droplets className={`w-5 h-5 ${i < todayWater ? "text-cyan-500" : "text-slate-300"}`} />
               </div>
             ))}
           </div>
@@ -209,95 +210,80 @@ export default function Dashboard() {
       </div>
 
       {chartData.length > 1 && (
-        <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-semibold text-white">Weight Progress (Last 7 Days)</h2>
-            <Link href="/progress" className="flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 transition">
-              <TrendingUp className="w-3.5 h-3.5" />
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-xl font-bold text-slate-900">Weight Progress</h2>
+            <Link href="/progress" className="flex items-center gap-1.5 text-sm font-bold text-emerald-600 hover:text-emerald-700 transition">
+              <TrendingUp className="w-4 h-4" />
               Full history
             </Link>
           </div>
-          <ResponsiveContainer width="100%" height={180}>
+          <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={chartData}>
               <defs>
-                <linearGradient id="weightGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
+                <linearGradient id="weightGradLight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.2} />
                   <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <XAxis dataKey="date" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} width={35} />
+              <XAxis dataKey="date" tick={{ fill: "#64748b", fontSize: 12, fontWeight: 500 }} axisLine={false} tickLine={false} dy={10} />
+              <YAxis tick={{ fill: "#64748b", fontSize: 12, fontWeight: 500 }} axisLine={false} tickLine={false} width={40} dx={-10} domain={['dataMin - 1', 'dataMax + 1']} />
               <Tooltip
-                contentStyle={{ background: "#111827", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, fontSize: 12 }}
-                labelStyle={{ color: "#9ca3af" }}
+                contentStyle={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 16, fontSize: 13, fontWeight: 600, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}
+                labelStyle={{ color: "#64748b", marginBottom: 4 }}
                 itemStyle={{ color: "#10b981" }}
               />
-              <Area type="monotone" dataKey="weight" stroke="#10b981" strokeWidth={2} fill="url(#weightGrad)" dot={{ fill: "#10b981", r: 3 }} />
+              <Area type="monotone" dataKey="weight" stroke="#10b981" strokeWidth={3} fill="url(#weightGradLight)" dot={{ fill: "#ffffff", stroke: "#10b981", strokeWidth: 2, r: 4 }} activeDot={{ r: 6, strokeWidth: 0 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Link
           href="/diet-planner"
-          className="block bg-gradient-to-br from-emerald-500/10 to-teal-500/10 border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-0.5"
+          className="block bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative overflow-hidden group"
         >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-emerald-400" />
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/20 rounded-full blur-[80px] group-hover:bg-emerald-500/30 transition-colors" />
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
+                <Zap className="w-6 h-6 text-emerald-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white">Generate Plan</h3>
             </div>
-            <h3 className="font-semibold text-white">Generate Diet Plan</h3>
-          </div>
-          <p className="text-gray-400 text-sm">Get a smart, personalized meal plan based on your goals and macros.</p>
-          <div className="flex items-center gap-1.5 mt-3 text-emerald-400 text-sm font-medium">
-            Open Planner <ChevronRight className="w-3.5 h-3.5" />
+            <p className="text-slate-300 text-base font-medium mb-8 leading-relaxed max-w-sm">
+              Get a smart, personalized meal plan based on your exact goals, preferences, and macro targets.
+            </p>
+            <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-slate-900 rounded-full font-bold text-sm">
+              Open Planner <ChevronRight className="w-4 h-4" />
+            </div>
           </div>
         </Link>
 
-        <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-blue-400" />
+        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center">
+              <Clock className="w-6 h-6 text-blue-600" />
             </div>
-            <h3 className="font-semibold text-white">Meal Timing</h3>
+            <h3 className="text-xl font-bold text-slate-900">Meal Timing</h3>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-4 bg-slate-50 rounded-2xl p-6 border border-slate-100">
             {[
               { time: "7–8 AM", meal: "Breakfast", dot: "emerald" },
               { time: "12:30–1:30 PM", meal: "Lunch", dot: "yellow" },
               { time: "4–5 PM", meal: "Snack", dot: "orange" },
               { time: "7–8 PM", meal: "Dinner", dot: "blue" },
             ].map(({ time, meal, dot }) => (
-              <div key={meal} className="flex items-center gap-3">
-                <div className={`w-2 h-2 rounded-full bg-${dot}-400 shrink-0`} />
-                <span className="text-xs text-gray-400 w-28">{time}</span>
-                <span className="text-sm text-gray-300">{meal}</span>
+              <div key={meal} className="flex items-center gap-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                <div className={`w-3 h-3 rounded-full bg-${dot}-500 shrink-0`} />
+                <span className="text-sm font-bold text-slate-600 w-32">{time}</span>
+                <span className="text-base font-bold text-slate-900">{meal}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {stats && (
-        <div className="grid grid-cols-3 gap-4">
-          <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4 text-center">
-            <p className="text-xs text-gray-400 mb-1">BMR</p>
-            <p className="text-xl font-bold text-white">{stats.bmr}</p>
-            <p className="text-xs text-gray-500">kcal/day base</p>
-          </div>
-          <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4 text-center">
-            <p className="text-xs text-gray-400 mb-1">TDEE</p>
-            <p className="text-xl font-bold text-white">{stats.tdee}</p>
-            <p className="text-xs text-gray-500">maintenance</p>
-          </div>
-          <div className="bg-gray-900/60 backdrop-blur-xl border border-white/10 rounded-2xl p-4 text-center">
-            <p className="text-xs text-gray-400 mb-1">BMI</p>
-            <p className="text-xl font-bold" style={{ color: bmiInfo?.color }}>{stats.bmi}</p>
-            <p className="text-xs text-gray-500">{bmiInfo?.label}</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

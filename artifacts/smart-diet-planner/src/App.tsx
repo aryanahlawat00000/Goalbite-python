@@ -14,18 +14,23 @@ import Profile from "@/pages/Profile";
 import ForgotPassword from "@/pages/ForgotPassword";
 import NotFound from "@/pages/not-found";
 import { Leaf } from "lucide-react";
+import { motion } from "framer-motion";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   const { user, loading } = useAuth();
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center animate-pulse shadow-lg shadow-emerald-500/30">
-            <Leaf className="w-6 h-6 text-white" />
-          </div>
-          <p className="text-gray-400 text-sm">Loading...</p>
+          <motion.div 
+            animate={{ scale: [0.9, 1.1, 0.9], rotate: [0, 5, -5, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-50 border border-emerald-200 flex items-center justify-center shadow-lg shadow-emerald-500/10"
+          >
+            <Leaf className="w-8 h-8 text-emerald-500" />
+          </motion.div>
+          <p className="text-slate-500 text-sm font-medium">Loading GoalBite...</p>
         </div>
       </div>
     );
@@ -43,9 +48,15 @@ function PublicRoute({ component: Component }: { component: React.ComponentType 
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center animate-pulse shadow-lg shadow-emerald-500/30">
-          <Leaf className="w-6 h-6 text-white" />
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <motion.div 
+            animate={{ scale: [0.9, 1.1, 0.9], rotate: [0, 5, -5, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+            className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-50 border border-emerald-200 flex items-center justify-center shadow-lg shadow-emerald-500/10"
+          >
+            <Leaf className="w-8 h-8 text-emerald-500" />
+          </motion.div>
         </div>
       </div>
     );

@@ -16,19 +16,19 @@ export default function FirebaseSetupBanner() {
   const missing = REQUIRED_VARS.filter((k) => !import.meta.env[k]);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-amber-950/95 border-b border-amber-500/30 backdrop-blur-xl px-4 py-3">
+    <div className="fixed top-0 left-0 right-0 z-50 bg-amber-50 border-b border-amber-200 shadow-sm px-4 py-3">
       <div className="max-w-4xl mx-auto flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
+        <div className="flex items-center gap-2 text-amber-800 font-semibold text-sm">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
           Firebase setup required — the app is running in demo mode (auth & data storage disabled)
         </div>
-        <p className="text-amber-400/80 text-xs leading-relaxed">
+        <p className="text-amber-700/90 text-xs leading-relaxed">
           1. Create a Firebase project at{" "}
           <a
             href="https://console.firebase.google.com"
             target="_blank"
             rel="noreferrer"
-            className="underline inline-flex items-center gap-0.5"
+            className="underline inline-flex items-center gap-0.5 hover:text-amber-900"
           >
             console.firebase.google.com <ExternalLink className="w-3 h-3" />
           </a>{" "}
@@ -38,11 +38,11 @@ export default function FirebaseSetupBanner() {
           <br />
           3. Add these as <strong>Replit Secrets</strong> (click the lock icon in the left sidebar):
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 mt-1">
           {missing.map((v) => (
             <code
               key={v}
-              className="text-xs bg-amber-500/10 border border-amber-500/25 text-amber-300 px-2 py-0.5 rounded-md font-mono"
+              className="text-xs bg-white border border-amber-200 text-amber-700 px-2 py-1 rounded font-mono shadow-sm"
             >
               {v}
             </code>
