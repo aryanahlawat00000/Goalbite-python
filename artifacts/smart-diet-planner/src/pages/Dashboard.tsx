@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import { useAuth } from "@/contexts/AuthContext";
 import { calculateNutrition, getBMICategory, getGoalLabel, getActivityLabel } from "@/lib/calculations";
 import { getProgressHistory, type ProgressEntry } from "@/lib/firestoreService";
@@ -69,11 +70,16 @@ export default function Dashboard() {
   const todayWater = latest?.water || 0;
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <motion.div 
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="space-y-8 max-w-7xl mx-auto"
+    >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Hey, {profile?.name?.split(" ")[0] || "there"} 👋
+            Good morning, {profile?.name?.split(" ")[0] || "there"}
           </h1>
           <p className="text-slate-500 text-base font-medium mt-1">Here's your nutrition overview for today.</p>
         </div>
@@ -191,7 +197,7 @@ export default function Dashboard() {
               <p className="text-4xl font-extrabold text-slate-900 mb-2">{todayWater} <span className="text-xl font-semibold text-slate-400">glasses</span></p>
               <p className="text-slate-500 font-medium">Goal: 8 glasses per day</p>
               <p className="text-sm font-bold text-cyan-600 mt-2 bg-cyan-50 inline-block px-3 py-1 rounded-md">
-                {todayWater >= 8 ? "Goal achieved! 🎉" : `${8 - todayWater} more to reach goal`}
+                {todayWater >= 8 ? "Goal achieved!" : `${8 - todayWater} more to reach goal`}
               </p>
             </div>
           </div>
@@ -284,6 +290,6 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
