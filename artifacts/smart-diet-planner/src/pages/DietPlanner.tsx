@@ -270,7 +270,7 @@ export default function DietPlanner() {
     prefs.selectedIds.length < 3;
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12">
+    <div className="space-y-8 w-full max-w-5xl mx-auto pb-12 overflow-x-hidden">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Diet Planner</h1>
@@ -286,27 +286,29 @@ export default function DietPlanner() {
         )}
       </div>
 
-      <div className="flex gap-2 bg-white border border-slate-200 rounded-2xl p-2 shadow-sm overflow-x-auto custom-scrollbar">
+      <div className="grid grid-cols-4 gap-1.5 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm">
         {(["generate", "saved", "ingredients", "foods"] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`flex-1 min-w-[120px] flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all whitespace-nowrap ${
+            className={`flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 py-2.5 px-1 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === tab
                 ? "bg-slate-900 text-white shadow-md"
                 : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
             }`}
           >
-            {tab === "generate"     && <Zap           className={`w-4 h-4 ${activeTab===tab ? 'text-emerald-400' : ''}`} />}
-            {tab === "saved"        && <Star          className={`w-4 h-4 ${activeTab===tab ? 'text-yellow-400' : ''}`} />}
-            {tab === "ingredients"  && <Heart         className={`w-4 h-4 ${activeTab===tab ? 'text-pink-400' : ''}`} />}
-            {tab === "foods"        && <BookOpen      className={`w-4 h-4 ${activeTab===tab ? 'text-blue-400' : ''}`} />}
-            {tab === "generate"    ? "Generate"
-              : tab === "saved"    ? `Saved (${saved.length})`
-              : tab === "ingredients" ? "Preferences"
-              : "Database"}
+            {tab === "generate"    && <Zap      className={`w-4 h-4 shrink-0 ${activeTab===tab ? 'text-emerald-400' : ''}`} />}
+            {tab === "saved"       && <Star     className={`w-4 h-4 shrink-0 ${activeTab===tab ? 'text-yellow-400' : ''}`} />}
+            {tab === "ingredients" && <Heart    className={`w-4 h-4 shrink-0 ${activeTab===tab ? 'text-pink-400' : ''}`} />}
+            {tab === "foods"       && <BookOpen className={`w-4 h-4 shrink-0 ${activeTab===tab ? 'text-blue-400' : ''}`} />}
+            <span className="leading-tight text-center">
+              {tab === "generate"    ? "Generate"
+                : tab === "saved"    ? <span>Saved<span className="hidden sm:inline"> ({saved.length})</span></span>
+                : tab === "ingredients" ? <span>Prefs</span>
+                : "DB"}
+            </span>
             {tab === "ingredients" && prefs.selectedIds.length > 0 && activeTab !== tab && (
-              <span className="ml-1 text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">
+              <span className="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md hidden sm:inline">
                 {prefs.selectedIds.length}
               </span>
             )}
@@ -356,11 +358,11 @@ export default function DietPlanner() {
                       )}
                     </div>
                     
-                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <div className="flex items-center gap-3 w-full sm:w-auto shrink-0">
                       <button
                         onClick={generate}
                         disabled={generating}
-                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 hover:bg-slate-800 rounded-xl text-white font-bold shadow-md transition-all hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 rounded-xl text-white font-bold shadow-md transition-all hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 text-sm"
                       >
                         {generating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Zap className="w-5 h-5 text-emerald-400" />}
                         {generating ? "Generating…" : plan ? "Regenerate" : "Generate Plan"}
@@ -370,7 +372,7 @@ export default function DietPlanner() {
                         <button
                           onClick={handleSave}
                           disabled={saving}
-                          className="flex items-center justify-center gap-2 px-6 py-4 bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl text-slate-900 font-bold shadow-sm transition-all hover:-translate-y-0.5 disabled:opacity-70"
+                          className="flex items-center justify-center gap-2 px-5 py-3.5 bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl text-slate-900 font-bold shadow-sm transition-all hover:-translate-y-0.5 disabled:opacity-70 text-sm"
                         >
                           <Save className="w-5 h-5" />
                           {saving ? "Saving…" : "Save"}
@@ -396,7 +398,7 @@ export default function DietPlanner() {
 
                   {plan && (
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
-                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         {[
                           { label: "Total Calories", value: plan.totalCalories, unit: "kcal", icon: Flame, color: "orange" },
                           { label: "Protein",        value: plan.totalProtein,  unit: "g",    icon: Beef, color: "purple" },

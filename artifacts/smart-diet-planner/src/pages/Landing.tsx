@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { 
   Zap, BarChart3, Salad, ChevronRight, Check, Target, Clock, Shield, Star, 
-  Award, HeartPulse, Activity, Brain, ArrowRight, Play
+  Award, HeartPulse, Activity, Brain, ArrowRight
 } from "lucide-react";
 import logo from "@/assets/branding/goalbite-logo.png";
 
@@ -128,7 +128,7 @@ export default function Landing() {
               Stop guessing. GoalBite uses advanced metabolic modeling to generate precise macro targets and highly personalized meal plans. Calm, data-driven, and built for results.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 mb-10">
+            <div className="flex items-center mb-10">
               <Link
                 href="/signup"
                 className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-slate-900 hover:bg-slate-800 rounded-full font-bold text-white shadow-lg shadow-slate-900/10 transition-all hover:-translate-y-0.5 text-base"
@@ -136,10 +136,6 @@ export default function Landing() {
                 Start Your Journey
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <button className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white border border-slate-200 hover:bg-slate-50 rounded-full font-bold text-slate-700 transition-all text-base">
-                <Play className="w-4 h-4 text-slate-400" />
-                Watch Demo
-              </button>
             </div>
 
             <div className="flex items-center gap-6">
