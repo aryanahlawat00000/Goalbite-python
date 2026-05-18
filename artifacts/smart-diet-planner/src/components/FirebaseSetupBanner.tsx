@@ -16,19 +16,19 @@ export default function FirebaseSetupBanner() {
   const missing = REQUIRED_VARS.filter((k) => !import.meta.env[k]);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-amber-50 border-b border-amber-200 shadow-sm px-4 py-3">
+    <div className="fixed top-0 left-0 right-0 z-50 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800/50 shadow-sm px-4 py-3 backdrop-blur-md">
       <div className="max-w-4xl mx-auto flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-amber-800 font-semibold text-sm">
-          <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+        <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-semibold text-sm">
+          <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-500" />
           Firebase setup required — the app is running in demo mode (auth & data storage disabled)
         </div>
-        <p className="text-amber-700/90 text-xs leading-relaxed">
+        <p className="text-amber-700/90 dark:text-amber-300/80 text-xs leading-relaxed">
           1. Create a Firebase project at{" "}
           <a
             href="https://console.firebase.google.com"
             target="_blank"
             rel="noreferrer"
-            className="underline inline-flex items-center gap-0.5 hover:text-amber-900"
+            className="underline inline-flex items-center gap-0.5 hover:text-amber-900 dark:hover:text-amber-100"
           >
             console.firebase.google.com <ExternalLink className="w-3 h-3" />
           </a>{" "}
@@ -42,7 +42,7 @@ export default function FirebaseSetupBanner() {
           {missing.map((v) => (
             <code
               key={v}
-              className="text-xs bg-white border border-amber-200 text-amber-700 px-2 py-1 rounded font-mono shadow-sm"
+              className="text-xs bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-700/50 text-amber-700 dark:text-amber-400 px-2 py-1 rounded font-mono shadow-sm"
             >
               {v}
             </code>

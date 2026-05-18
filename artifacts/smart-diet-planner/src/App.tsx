@@ -2,6 +2,7 @@ import { Switch, Route, Router as WouterRouter, Redirect } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import FirebaseSetupBanner from "@/components/FirebaseSetupBanner";
 import Layout from "@/components/Layout";
 import Landing from "@/pages/Landing";
@@ -12,6 +13,7 @@ import DietPlanner from "@/pages/DietPlanner";
 import Progress from "@/pages/Progress";
 import Profile from "@/pages/Profile";
 import ForgotPassword from "@/pages/ForgotPassword";
+import Pricing from "@/pages/Pricing";
 import NotFound from "@/pages/not-found";
 import { Leaf } from "lucide-react";
 import { motion } from "framer-motion";
@@ -72,6 +74,7 @@ function Router() {
       <Route path="/login" component={() => <PublicRoute component={Login} />} />
       <Route path="/signup" component={() => <PublicRoute component={Signup} />} />
       <Route path="/forgot-password" component={() => <PublicRoute component={ForgotPassword} />} />
+      <Route path="/pricing" component={Pricing} />
       <Route path="/dashboard" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/diet-planner" component={() => <ProtectedRoute component={DietPlanner} />} />
       <Route path="/progress" component={() => <ProtectedRoute component={Progress} />} />
@@ -83,15 +86,17 @@ function Router() {
 
 function App() {
   return (
-    <AuthProvider>
-      <TooltipProvider>
-        <FirebaseSetupBanner />
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <FirebaseSetupBanner />
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
