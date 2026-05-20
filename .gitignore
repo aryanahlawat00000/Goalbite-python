@@ -1,9 +1,8 @@
-node_modules
-.pythonlibs
 .env
-.cache
-dist
-build
-.replit
-replit.nix
-.config
+.env.*
+venv/
+__pycache__/
+node_modules/
+dist/
+build/
+*.pyc
